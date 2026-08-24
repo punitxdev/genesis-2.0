@@ -1,0 +1,451 @@
+@import "tailwindcss";
+
+/* ========================================
+   GENESIS 2.0 — DESIGN SYSTEM
+   ======================================== */
+
+:root {
+  --background: #0a0a0f;
+  --foreground: #ffffff;
+
+  /* Journey Path */
+  --path-color: #ffffff20;
+  --path-active: #a855f7;
+  --walker-size: 12px;
+
+  /* Global animation tokens */
+  --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-dramatic: cubic-bezier(0.7, 0, 0.3, 1);
+
+  /* Z-index scale */
+  --z-bg: 0;
+  --z-content: 10;
+  --z-path: 20;
+  --z-progress: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-neon: 'Orbitron', sans-serif;
+}
+
+/* ========================================
+   CHAPTER-SCOPED DESIGN TOKENS
+   ======================================== */
+
+[data-chapter="landing"] {
+  --ch-bg: #0a0a12;
+  --ch-fg: #e8e8ed;
+  --ch-accent: #64748b;
+  --ch-accent-glow: #64748b40;
+}
+
+[data-chapter="school"] {
+  --ch-bg: #FFF8E7;
+  --ch-fg: #2D2D2D;
+  --ch-accent: #F5C542;
+  --ch-accent-glow: #F5C54240;
+  --ch-secondary: #E8A317;
+}
+
+[data-chapter="coaching"] {
+  --ch-bg: #111827;
+  --ch-fg: #9CA3AF;
+  --ch-accent: #3B82F6;
+  --ch-accent-glow: #3B82F640;
+  --ch-secondary: #1E3A5F;
+}
+
+[data-chapter="mains"] {
+  --ch-bg: #0D1117;
+  --ch-fg: #C9D1D9;
+  --ch-accent: #FF6B35;
+  --ch-accent-glow: #FF6B3540;
+  --ch-secondary: #BD4F28;
+}
+
+[data-chapter="advanced"] {
+  --ch-bg: #030308;
+  --ch-fg: #B0B0C0;
+  --ch-accent: #6366F1;
+  --ch-accent-glow: #6366F160;
+  --ch-secondary: #1a1a40;
+}
+
+[data-chapter="results"] {
+  --ch-bg: #FFFDF0;
+  --ch-fg: #1A1A1A;
+  --ch-accent: #F59E0B;
+  --ch-accent-glow: #F59E0B60;
+  --ch-secondary: #FFD700;
+}
+
+[data-chapter="college"] {
+  --ch-bg: #F0F9FF;
+  --ch-fg: #0F172A;
+  --ch-accent: #06B6D4;
+  --ch-accent-glow: #06B6D440;
+  --ch-secondary: #38BDF8;
+}
+
+[data-chapter="genesis"] {
+  --ch-bg: #050508;
+  --ch-fg: #FFFFFF;
+  --ch-accent: #A855F7;
+  --ch-accent-glow: #A855F780;
+  --ch-secondary: #EC4899;
+  --ch-tertiary: #3B82F6;
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto; /* GSAP handles smooth scroll */
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection styling */
+::selection {
+  background: #a855f740;
+  color: #fff;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a855f740;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a855f780;
+}
+
+/* ========================================
+   CHAPTER SECTIONS
+   ======================================== */
+
+.chapter-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--ch-bg);
+  color: var(--ch-fg);
+  transition: background 0.6s var(--ease-smooth);
+}
+
+.chapter-inner {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: var(--z-content);
+}
+
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+
+.heading-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.heading-serif {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.2;
+  font-style: italic;
+}
+
+.heading-neon {
+  font-family: var(--font-neon);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.text-micro {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* ========================================
+   GLASSMORPHISM
+   ======================================== */
+
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+}
+
+/* ========================================
+   GLOW EFFECTS
+   ======================================== */
+
+.glow-text {
+  text-shadow:
+    0 0 10px var(--ch-accent-glow),
+    0 0 20px var(--ch-accent-glow),
+    0 0 40px var(--ch-accent-glow),
+    0 0 80px var(--ch-accent-glow);
+}
+
+.glow-box {
+  box-shadow:
+    0 0 15px var(--ch-accent-glow),
+    0 0 30px var(--ch-accent-glow),
+    inset 0 0 15px rgba(255, 255, 255, 0.05);
+}
+
+.glow-border {
+  border: 1px solid var(--ch-accent);
+  box-shadow:
+    0 0 10px var(--ch-accent-glow),
+    inset 0 0 10px var(--ch-accent-glow);
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; filter: brightness(1); }
+  50% { opacity: 0.8; filter: brightness(1.3); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.95; }
+  53% { opacity: 0.4; }
+  56% { opacity: 0.95; }
+  60% { opacity: 0.9; }
+}
+
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(8px); opacity: 1; }
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes beat-pulse {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.02); }
+  50% { transform: scale(0.98); }
+  75% { transform: scale(1.01); }
+}
+
+/* Utility animation classes */
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-gradient { animation: gradient-shift 8s ease infinite; background-size: 200% 200%; }
+.animate-flicker { animation: flicker 4s infinite; }
+.animate-scroll-bounce { animation: scroll-bounce 2s ease-in-out infinite; }
+.animate-shimmer { animation: shimmer 3s linear infinite; }
+.animate-beat { animation: beat-pulse 1.5s ease-in-out infinite; }
+
+/* ========================================
+   PROGRESS INDICATOR
+   ======================================== */
+
+.progress-track {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--z-progress);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.progress-line {
+  width: 2px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  transition: background 0.3s ease;
+}
+
+.progress-line.active {
+  background: var(--path-active);
+  box-shadow: 0 0 8px var(--path-active);
+}
+
+.progress-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.4s var(--ease-bounce);
+  cursor: pointer;
+  position: relative;
+}
+
+.progress-dot.active {
+  background: var(--path-active);
+  border-color: var(--path-active);
+  box-shadow: 0 0 12px var(--path-active), 0 0 24px rgba(168, 85, 247, 0.3);
+  transform: scale(1.4);
+}
+
+.progress-dot.passed {
+  background: var(--path-active);
+  border-color: var(--path-active);
+  opacity: 0.6;
+}
+
+.progress-label {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.progress-dot:hover .progress-label,
+.progress-dot.active .progress-label {
+  opacity: 1;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 768px) {
+  .chapter-inner {
+    padding: 3rem 1.25rem;
+  }
+
+  .progress-track {
+    right: 12px;
+  }
+
+  .progress-line {
+    height: 24px;
+  }
+
+  .progress-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .progress-label {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .chapter-inner {
+    padding: 2rem 1rem;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@keyframes blink { 50% { opacity: 0; } }
